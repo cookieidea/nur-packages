@@ -3,11 +3,11 @@
 { fetchurl, stdenv }:
 
 let
-  version = "1.1.85";
+  version = "1.1.88";
   sources = {
     "x86_64-linux" = {
-      url = "https://github.com/steveseguin/ninja-obs-plugin/releases/download/v1.1.85/obs-vdoninja-linux-x86_64.tar.gz";
-      hash = "sha256-VzKqgggRKJuUk0p59lAfc+cDIJmwGL6a6XkqGECBksw=";
+      url = "https://github.com/steveseguin/ninja-obs-plugin/releases/download/v1.1.88/obs-vdoninja-linux-x86_64.tar.gz";
+      hash = "sha256-0p9FZgHJMcOyavDRboosdVk2DgPJpqSnpooLNDjYVeI=";
     };
   };
   source =
