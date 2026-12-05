@@ -3,11 +3,11 @@
 { fetchurl, stdenv }:
 
 let
-  version = "2.1.11.101";
+  version = "2.1.11.102";
   sources = {
     "x86_64-linux" = {
-      url = "https://github.com/Round-Studio/BedrockBoot/releases/download/v2.1.11.101/BedrockBoot-x86_64-linux.AppImage";
-      hash = "sha256-bzVnJXXKS16FvrdQl1m/J72CG3LYOh+KEK7oHUPLiYs=";
+      url = "https://github.com/Round-Studio/BedrockBoot/releases/download/v2.1.11.102/BedrockBoot-x86_64-linux.AppImage";
+      hash = "sha256-ttsYhjEiQp+0XjfyvmOUQEWl+fa9klDzOyoeCfFC9YY=";
     };
   };
   source =
