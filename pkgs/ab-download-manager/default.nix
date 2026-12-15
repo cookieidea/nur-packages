@@ -20,6 +20,8 @@ pkgs.stdenv.mkDerivation {
     libGL
     zlib
     stdenv.cc.cc.lib
+    dbus
+    systemdLibs
   ];
 
   installPhase = ''
