@@ -25,7 +25,6 @@ in
     purevox = import ./pkgs/purevox { inherit pkgs; };
 
     # 游戏。
-    bedrockboot = import ./pkgs/bedrockboot { inherit pkgs; };
     deadlock-mod-manager = pkgs.callPackage ./pkgs/deadlock-mod-manager { };
     we-proton-bin = pkgs.callPackage ./pkgs/we-proton-bin { };
 

@@ -52,7 +52,6 @@ nix run .#update -- --force   # 强制重新生成
 |---|---|---|
 | `ab-download-manager` | amir1376/ab-download-manager | ✅ |
 | `astral` | AstralNext/Astral | ✅ |
-| `bedrockboot` | Round-Studio/BedrockBoot | ✅ |
 | `niri-sidebar` | Vigintillionn/niri-sidebar | ✅ |
 | `obs-vdoninja` | steveseguin/ninja-obs-plugin | ✅ |
 | `pins` | fabrialberio/Pins | ✅ |
