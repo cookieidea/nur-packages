@@ -3,11 +3,11 @@
 { fetchzip }:
 
 let
-  version = "0.4.0";
-  rev = "v0.4.0";
+  version = "0.5.0";
+  rev = "v0.5.0";
   src = fetchzip {
-    url = "https://codeload.github.com/Vigintillionn/niri-sidebar/tar.gz/v0.4.0";
-    hash = "sha256-MYP1ZiwV9+yJhl0zpuri6NQkQHlaYZjGBhXpZEaPZyI=";
+    url = "https://codeload.github.com/Vigintillionn/niri-sidebar/tar.gz/v0.5.0";
+    hash = "sha256-sOGbJUTzZrfCYWT0Rae0HIuPt1i2UaAhZBiV+jI1HVI=";
     extension = "tar.gz";
   };
 in
