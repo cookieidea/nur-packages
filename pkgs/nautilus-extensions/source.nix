@@ -3,11 +3,11 @@
 { fetchzip }:
 
 let
-  date = "2026-12-24";
-  rev = "438ea8b20b62b17c4732170ef2a969fdb11e94f9";
+  date = "2026-12-27";
+  rev = "b6d00b72cad95b0ec3c706c9261e55a07b95d54a";
   src = fetchzip {
-    url = "https://codeload.github.com/Ameen-Sha-Cheerangan/nautilus-image-converter-gnome43plus/tar.gz/438ea8b20b62b17c4732170ef2a969fdb11e94f9";
-    hash = "sha256-N7Tia+RaVPHELrIw9PYKR10YCfZQrRPgV7+moCkEysk=";
+    url = "https://codeload.github.com/Ameen-Sha-Cheerangan/nautilus-image-converter-gnome43plus/tar.gz/b6d00b72cad95b0ec3c706c9261e55a07b95d54a";
+    hash = "sha256-7f4pO8d+aHzhfoRt5TfdcR4ZMpEXko79X1DNgnEn7kM=";
     extension = "tar.gz";
   };
 in
