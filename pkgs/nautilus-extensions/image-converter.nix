@@ -22,20 +22,12 @@ pkgs.stdenv.mkDerivation rec {
     nautilus
   ];
 
-  # 使用 Nix store 中的 convert。
+  # 扩展装进自身输出的 extensions-4；运行时 magick/identify 由
+  # nautilus-with-extensions 的 PATH 提供（0.6.0 起上游改用 PATH 查找）。
   postPatch = ''
     substituteInPlace meson.build --replace-fail \
       "nautilus_extension_dir = libnautilus_extension.get_pkgconfig_variable('extensiondir')" \
       "nautilus_extension_dir = join_paths(get_option('prefix'), 'lib', 'nautilus', 'extensions-4')"
-    substituteInPlace src/nautilus-image-resizer.c src/nautilus-image-rotator.c src/nautilus-image-format-changer.c \
-      --replace-fail '/usr/bin/convert' '${pkgs.imagemagick}/bin/convert'
-    # 补充 UI 翻译标记。
-    sed -i -E 's|<property name="(label\|title)">|<property name="\1" translatable="yes">|g' \
-      data/nautilus-image-resize.ui data/nautilus-image-rotate.ui data/nautilus-image-format-change.ui
-    # 使用维护版本的 UI，统一表单列宽。
-    cp ${./ui}/nautilus-image-resize.ui data/nautilus-image-resize.ui
-    cp ${./ui}/nautilus-image-rotate.ui data/nautilus-image-rotate.ui
-    cp ${./ui}/nautilus-image-format-change.ui data/nautilus-image-format-change.ui
   '';
 
   # 中文翻译。
