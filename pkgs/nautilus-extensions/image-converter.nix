@@ -6,7 +6,8 @@ let
 in
 pkgs.stdenv.mkDerivation rec {
   pname = "nautilus-image-converter";
-  inherit (source) version src;
+  version = "unstable-${source.date}";
+  inherit (source) src;
 
   nativeBuildInputs = with pkgs; [
     meson
