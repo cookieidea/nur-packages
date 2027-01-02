@@ -16,14 +16,11 @@
   cairo,
   dbus,
   openssl,
-
-  # 便于本地用已下载的 deb 覆盖。
-  # 不能叫 src：callPackage 会把 nixpkgs 里同名的 src 包塞进来。
-  deb ? null,
 }:
 
 let
-  version = "2.3.0";
+  # 版本与哈希由 nix-repin 从 source.ts 生成。
+  source = import ./source.nix { inherit fetchurl stdenv; };
 
   runtimeLibs = [
     gtk3
@@ -38,16 +35,7 @@ let
 in
 stdenv.mkDerivation {
   pname = "deadlock-mod-manager";
-  inherit version;
-
-  src =
-    if deb != null then
-      deb
-    else
-      fetchurl {
-        url = "https://github.com/deadlock-mod-manager/deadlock-mod-manager/releases/download/v${version}/Deadlock.Mod.Manager_${version}_amd64.deb";
-        hash = "sha256-LP5Apu9X67MGp450WNrWx9ICHOd1NjH42JhehpFZH5Q=";
-      };
+  inherit (source) version src;
 
   nativeBuildInputs = [
     dpkg

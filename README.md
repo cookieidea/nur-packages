@@ -55,15 +55,17 @@ nix run .#update -- --force   # 强制重新生成
 | `niri-sidebar` | Vigintillionn/niri-sidebar | ✅ |
 | `obs-vdoninja` | steveseguin/ninja-obs-plugin | ✅ |
 | `pins` | fabrialberio/Pins | ✅ |
-| `purevox` | a2heng/PureVox | ❌ asset 名含日期，需自定义转换 |
+| `purevox` | a2heng/PureVox | ✅（自定义 provider） |
 | `tabby-terminal` | Eugeny/tabby | ✅ |
 | `vapoursynth-rife-ncnn` | styler00dollar/VapourSynth-RIFE-ncnn-Vulkan | ✅ |
-| `k7sfunc` | PyPI k7sfunc | ❌ PyPI（nix-repin 无该 provider） |
+| `k7sfunc` | LumeCraft-Labs/K7sfunc（GitHub release 的 sdist） | ✅ |
 | `l-smash` | l-smash/l-smash | ✅ |
 | `vapoursynth-akarin` | AkarinVS/vapoursynth-plugin | ✅ |
 | `vapoursynth-lsmash` | VFR-maniac/L-SMASH-Works | ✅ |
 | `nautilus-image-converter` | Ameen-Sha-Cheerangan/nautilus-image-converter-gnome | ✅ |
-| `novaclient` | theosalessou/NovaClient-Dist | ❌ 手动（预编译发布包） |
+| `deadlock-mod-manager` | deadlock-mod-manager/deadlock-mod-manager | ✅ |
+| `we-proton-bin` | SHORiN-KiWATA/we-proton | ✅（自定义 provider） |
+| `novaclient` | theosalessou/NovaClient-Dist | ✅ |
 | `harmonyos-sans-sc` | 华为官方字体 | ❌ 手动 |
 | `nyxniri-scratch-menu` | 本地 | ❌ |
 | `uuyc` | 本地 | ❌ |

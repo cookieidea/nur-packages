@@ -2,7 +2,8 @@
 {
   lib,
   stdenv,
-  fetchzip,
+  fetchurl,
+  unzip,
   autoPatchelfHook,
   makeWrapper,
   patchelf,
@@ -26,20 +27,19 @@
   sqlite,
 }:
 
+let
+  # 版本与哈希由 nix-repin 从 source.ts 生成。
+  source = import ./source.nix { inherit fetchurl stdenv; };
+in
 stdenv.mkDerivation rec {
   pname = "novaclient";
-  version = "2.4.3";
-
-  src = fetchzip {
-    url = "https://github.com/theosalessou/NovaClient-Dist/releases/download/${version}/NovaClient-${version}-linux-x86_64.zip";
-    hash = "sha256-ox5ZsbByf2qye9qlc3dfd40sSsKhdpe09S8OqbSgkbc=";
-    stripRoot = false;
-  };
+  inherit (source) version src;
 
   nativeBuildInputs = [
     autoPatchelfHook
     makeWrapper
     patchelf
+    unzip
   ];
 
   buildInputs = [
@@ -67,6 +67,7 @@ stdenv.mkDerivation rec {
   dontConfigure = true;
   dontBuild = true;
   dontStrip = true;
+  sourceRoot = ".";
 
   installPhase = ''
     runHook preInstall

@@ -1,14 +1,20 @@
-{ lib, buildPythonPackage, fetchPypi, vapoursynth, setuptools }:
+{
+  lib,
+  stdenv,
+  fetchurl,
+  buildPythonPackage,
+  vapoursynth,
+  setuptools,
+}:
 
+let
+  # 版本与哈希由 nix-repin 从 source.ts 生成。
+  source = import ./source.nix { inherit fetchurl stdenv; };
+in
 buildPythonPackage rec {
   pname = "k7sfunc";
-  version = "1.8.1";
+  inherit (source) version src;
   pyproject = true;
-
-  src = fetchPypi {
-    inherit pname version;
-    hash = "sha256-yvLPniEQqcrq3F6BMf/gWlo3qEfVEsxeg7qwccl+6Hc=";
-  };
 
   build-system = [ setuptools ];
 
