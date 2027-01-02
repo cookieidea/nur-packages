@@ -64,7 +64,7 @@ nix run .#update -- --force   # 强制重新生成
 | `vapoursynth-lsmash` | VFR-maniac/L-SMASH-Works | ✅ |
 | `nautilus-image-converter` | Ameen-Sha-Cheerangan/nautilus-image-converter-gnome | ✅ |
 | `deadlock-mod-manager` | deadlock-mod-manager/deadlock-mod-manager | ✅ |
-| `we-proton-bin` | SHORiN-KiWATA/we-proton | ✅（自定义 provider） |
+| `we-proton-bin` | SHORiN-KiWATA/we-proton | ✅（tagPattern 选 ge* release） |
 | `novaclient` | theosalessou/NovaClient-Dist | ✅ |
 | `harmonyos-sans-sc` | 华为官方字体 | ❌ 手动 |
 | `nyxniri-scratch-menu` | 本地 | ❌ |
