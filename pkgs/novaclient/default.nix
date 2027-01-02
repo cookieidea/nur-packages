@@ -70,27 +70,27 @@ stdenv.mkDerivation rec {
   sourceRoot = ".";
 
   installPhase = ''
-    runHook preInstall
-    mkdir -p $out/share/novaclient $out/bin $out/share/applications
-    cp -r . $out/share/novaclient
-    chmod +x $out/share/novaclient/DDNet \
-      $out/share/novaclient/DDNet-Server \
-      $out/share/novaclient/NovaClient-Training-Host
+        runHook preInstall
+        mkdir -p $out/share/novaclient $out/bin $out/share/applications
+        cp -r . $out/share/novaclient
+        chmod +x $out/share/novaclient/DDNet \
+          $out/share/novaclient/DDNet-Server \
+          $out/share/novaclient/NovaClient-Training-Host
 
-    # 游戏需要从包含 storage.cfg 和 data/ 的目录启动。
-    makeWrapper $out/share/novaclient/DDNet $out/bin/novaclient \
-      --run "cd $out/share/novaclient"
+        # 游戏需要从包含 storage.cfg 和 data/ 的目录启动。
+        makeWrapper $out/share/novaclient/DDNet $out/bin/novaclient \
+          --run "cd $out/share/novaclient"
 
-    cat > $out/share/applications/novaclient.desktop <<EOF
-[Desktop Entry]
-Name=NovaClient
-Comment=DDNet client
-Exec=$out/bin/novaclient
-Icon=$out/share/novaclient/data/NovaClient/nc_icon.png
-Type=Application
-Categories=Game;
-EOF
-    runHook postInstall
+        cat > $out/share/applications/novaclient.desktop <<EOF
+    [Desktop Entry]
+    Name=NovaClient
+    Comment=DDNet client
+    Exec=$out/bin/novaclient
+    Icon=$out/share/novaclient/data/NovaClient/nc_icon.png
+    Type=Application
+    Categories=Game;
+    EOF
+        runHook postInstall
   '';
 
   postInstall = ''
@@ -103,7 +103,11 @@ EOF
   meta = {
     description = "NovaClient — DDNet client with extra features";
     homepage = "https://github.com/theosalessou/NovaClient-Dist";
-    license = with lib.licenses; [ zlib ofl cc-by-sa-30 ];
+    license = with lib.licenses; [
+      zlib
+      ofl
+      cc-by-sa-30
+    ];
     platforms = [ "x86_64-linux" ];
     sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
     mainProgram = "novaclient";
