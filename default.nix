@@ -27,6 +27,7 @@ in
     # 游戏。
     deadlock-mod-manager = pkgs.callPackage ./pkgs/deadlock-mod-manager { };
     we-proton-bin = pkgs.callPackage ./pkgs/we-proton-bin { };
+    novaclient = pkgs.callPackage ./pkgs/novaclient { };
 
     # 终端。
     tabby-terminal = import ./pkgs/tabby-terminal { inherit pkgs; };

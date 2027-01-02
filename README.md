@@ -63,6 +63,7 @@ nix run .#update -- --force   # 强制重新生成
 | `vapoursynth-akarin` | AkarinVS/vapoursynth-plugin | ✅ |
 | `vapoursynth-lsmash` | VFR-maniac/L-SMASH-Works | ✅ |
 | `nautilus-image-converter` | Ameen-Sha-Cheerangan/nautilus-image-converter-gnome | ✅ |
+| `novaclient` | theosalessou/NovaClient-Dist | ❌ 手动（预编译发布包） |
 | `harmonyos-sans-sc` | 华为官方字体 | ❌ 手动 |
 | `nyxniri-scratch-menu` | 本地 | ❌ |
 | `uuyc` | 本地 | ❌ |
